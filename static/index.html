@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linux Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Linux Monitor</h1>
+        <p id="subtitle">正在连接服务器...</p>
+      </div>
+      <div class="toolbar">
+        <input id="token" type="password" placeholder="Token" autocomplete="off" />
+        <button id="saveToken">保存</button>
+        <button id="refresh">刷新</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="metrics">
+        <article>
+          <span>监听服务</span>
+          <strong id="serviceCount">-</strong>
+        </article>
+        <article>
+          <span>Load 1/5/15</span>
+          <strong id="loadAvg">-</strong>
+        </article>
+        <article>
+          <span>内存使用</span>
+          <strong id="memory">-</strong>
+        </article>
+        <article>
+          <span>Docker 容器</span>
+          <strong id="dockerCount">-</strong>
+        </article>
+        <article>
+          <span>端口流量</span>
+          <strong id="trafficCount">-</strong>
+        </article>
+      </section>
+
+      <section class="grid">
+        <div class="panel wide">
+          <div class="panel-title">
+            <h2>Docker 容器</h2>
+            <input id="dockerFilter" placeholder="过滤容器、镜像、状态" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>状态</th>
+                  <th>容器</th>
+                  <th>镜像</th>
+                  <th>端口</th>
+                  <th>退出码</th>
+                </tr>
+              </thead>
+              <tbody id="containers"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel wide">
+          <div class="panel-title">
+            <h2>端口流量</h2>
+            <input id="trafficFilter" placeholder="过滤端口、协议、进程" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>协议</th>
+                  <th>端口</th>
+                  <th>进程</th>
+                  <th>进来</th>
+                  <th>出去</th>
+                  <th>错误</th>
+                  <th>最后看到</th>
+                </tr>
+              </thead>
+              <tbody id="traffic"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel wide">
+          <div class="panel-title">
+            <h2>监听端口与进程</h2>
+            <input id="serviceFilter" placeholder="过滤端口、进程、地址" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>协议</th>
+                  <th>地址</th>
+                  <th>端口</th>
+                  <th>PID</th>
+                  <th>进程</th>
+                </tr>
+              </thead>
+              <tbody id="services"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h2>Docker 日志</h2>
+            <select id="dockerLogContainer"></select>
+          </div>
+          <pre id="dockerLogs"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h2>高内存进程</h2>
+          </div>
+          <div id="processes" class="processes"></div>
+        </div>
+
+        <div class="panel wide">
+          <div class="panel-title">
+            <h2>日志预览</h2>
+            <select id="logFiles"></select>
+          </div>
+          <pre id="logs"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h2>最近上报</h2>
+            <strong id="eventCount" class="mini-count">-</strong>
+          </div>
+          <div id="events" class="events"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

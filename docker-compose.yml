@@ -1,0 +1,37 @@
+services:
+  linux-monitor:
+    build: .
+    container_name: linux-monitor
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    user: "0:0"
+    cap_add:
+      - SYS_PTRACE
+      - DAC_READ_SEARCH
+      - NET_RAW
+    environment:
+      PORT: "8080"
+      # Set this before exposing the service on the internet.
+      # MONITOR_TOKEN: "change-me"
+      MONITOR_HOST_PROC: /host/proc
+      MONITOR_HOST_LOG: /host/var/log
+      MONITOR_DATA_DIR: /data
+      MONITOR_PACKET_CAPTURE: "1"
+      DOCKER_HOST: unix:///var/run/docker.sock
+    group_add:
+      # On Linux, run `stat -c '%g' /var/run/docker.sock` and set DOCKER_GID if needed.
+      - "${DOCKER_GID:-998}"
+    volumes:
+      - /proc:/host/proc:ro
+      - /var/log:/host/var/log:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - monitor-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  monitor-data:
